@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Madhu Sudhan Mangali | Portfolio</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172b4d;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1000;
+            box-shadow: 0 2px 12px #00000010;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            padding: 14px 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #172b4d;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #1558bd;
+            color: white;
+        }
+
+        .mobile-header {
+            display: none;
+        }
+
+        .menu-button {
+            background: #1558bd;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* PROFILE */
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            margin-top: 30px;
+            padding: 50px;
+            background: linear-gradient(
+                120deg,
+                #10264a,
+                #154990,
+                #087f8c
+            );
+            border-radius: 22px;
+            color: white;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            max-width: 600px;
+            color: #edf5ff;
+        }
+
+        .profile-photo {
+            width: 245px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border: 4px solid white;
+            border-radius: 18px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .primary {
+            background: #61e9c5;
+            color: #10264a;
+        }
+
+        .secondary {
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn:hover {
+            background: #ffcf73;
+            color: #10264a;
+        }
+
+        /* COMMON SECTIONS */
+
+        section {
+            margin: 45px 0;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: #10264a;
+            border-left: 5px solid #1466cd;
+            padding-left: 14px;
+            margin-bottom: 22px;
+            line-height: 1.3;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .two-column {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dce6f3;
+            border-radius: 15px;
+            padding: 24px;
+            min-width: 0;
+            box-shadow: 0 4px 12px #00000006;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px #00000012;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            color: #154d91;
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #40536b;
+            font-size: 15px;
+        }
+
+        .date {
+            display: block;
+            color: #087e75;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .organization {
+            display: block;
+            color: #172b4d;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .about-text {
+            font-size: 16px;
+            color: #344967;
+        }
+
+        .about-text p {
+            margin-bottom: 14px;
+        }
+
+        /* PHOTO GALLERY */
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-header .section-title {
+            margin-bottom: 0;
+            border-color: #078779;
+        }
+
+        .gallery-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .arrow {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #b4c9e8;
+            color: #1558bd;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        .arrow:hover {
+            background: #1558bd;
+            color: white;
+        }
+
+        .gallery {
+            display: flex;
+            align-items: stretch;
+            gap: 18px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 16px;
+            scrollbar-color: #168b9d #dce7f8;
+            scrollbar-width: thin;
+        }
+
+        .gallery-item {
+            flex: 0 0 40%;
+            min-width: 0;
+            scroll-snap-align: start;
+            background: white;
+            border-radius: 15px;
+            border: 1px solid #dce6f3;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            display: block;
+            width: 100%;
+            height: 400px;
+            object-fit: contain;
+            background: #edf2f8;
+        }
+
+        .gallery-item figcaption {
+            text-align: center;
+            padding: 15px;
+            font-weight: 600;
+            color: #173e70;
+            font-size: 15px;
+        }
+
+        /* FULL SCREEN GALLERY */
+
+        dialog {
+            width: 100%;
+            height: 100dvh;
+            max-width: none;
+            max-height: none;
+            border: none;
+            background: #07152b;
+            color: white;
+            padding: 20px;
+        }
+
+        dialog[open] {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            gap: 15px;
+        }
+
+        dialog img {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            object-fit: contain;
+        }
+
+        .viewer-top,
+        .viewer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .viewer-bottom p {
+            text-align: center;
+        }
+
+        dialog button {
+            flex-shrink: 0;
+        }
+
+        body:has(dialog[open]) {
+            overflow: hidden;
+        }
+
+        /* SKILLS */
+
+        .skills-card {
+            border-top: 4px solid #1666c5;
+        }
+
+        .skills-card:nth-child(2) {
+            border-top-color: #07988b;
+        }
+
+        .skills-card:nth-child(3) {
+            border-top-color: #e68b31;
+        }
+
+        .skills-card:nth-child(4) {
+            border-top-color: #8054ce;
+        }
+
+        .skills-card:nth-child(5) {
+            border-top-color: #d1517c;
+        }
+
+        .skills-card:nth-child(6) {
+            border-top-color: #0e8fa5;
+        }
+
+        .skills-card:last-child {
+            grid-column: 1 / -1;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-list span {
+            background: #eaf2ff;
+            color: #174b91;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* COURSEWORK */
+
+        #coursework .section-title {
+            border-color: #078779;
+        }
+
+        .course-list {
+            padding-left: 20px;
+            color: #40536b;
+        }
+
+        .course-list li {
+            margin-bottom: 7px;
+        }
+
+        /* PROJECTS */
+
+        .project {
+            display: grid;
+            grid-template-columns: 30% 1fr;
+            gap: 25px;
+            margin-bottom: 18px;
+        }
+
+        .project h3 {
+            margin-bottom: 0;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #1256bb;
+            text-decoration: none;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            padding: 35px;
+            background: #102b51;
+            border-radius: 18px;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            margin-bottom: 10px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #8caacb;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: #61e9c5;
+            color: #10264a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            border-top: 1px solid #d4dfec;
+            font-size: 14px;
+            color: #526680;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1100px) {
+
+            .mobile-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 0;
+            }
+
+            nav {
+                display: none;
+            }
+
+            nav.open {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-height: 65dvh;
+                overflow-y: auto;
+            }
+
+            nav a {
+                text-align: center;
+            }
+
+            .hero {
+                padding: 35px;
+                gap: 25px;
+            }
+
+            .profile-photo {
+                width: 210px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .gallery-item {
+                flex-basis: 55%;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 740px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 28px 18px;
+                margin-top: 18px;
+            }
+
+            .profile-photo {
+                width: 175px;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .btn {
+                font-size: 14px;
+                padding: 11px 16px;
+            }
+
+            section {
+                margin: 32px 0;
+            }
+
+            .section-title {
+                font-size: 23px;
+                margin-bottom: 18px;
+            }
+
+            .grid,
+            .two-column,
+            .project {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .card h3 {
+                font-size: 19px;
+            }
+
+            .gallery-item {
+                flex-basis: 100%;
+            }
+
+            .gallery-item img {
+                height: min(115vw, 450px, 65svh);
+            }
+
+            .gallery-header .section-title {
+                font-size: 21px;
+            }
+
+            .arrow {
+                width: 38px;
+                height: 38px;
+                font-size: 20px;
+            }
+
+            .contact-box {
+                padding: 25px 15px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-links a {
+                width: 100%;
+                font-size: 14px;
+                padding: 12px 8px;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 380px) {
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 21px;
+            }
+
+            .gallery-header .section-title {
+                font-size: 18px;
+            }
+
+            .arrow {
+                width: 34px;
+                height: 34px;
+            }
+
+            .gallery-controls {
+                gap: 5px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                scroll-behavior: auto;
+                transition: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body id="home">
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="container">
+
+            <div class="mobile-header">
+
+                <strong>Madhu Sudhan</strong>
+
+                <button class="menu-button"
+                        id="menuButton"
+                        aria-expanded="false"
+                        aria-controls="navigation">
+
+                    ☰ Menu
+
+                </button>
+
+            </div>
+
+            <nav id="navigation">
+
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#education">Education</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#coursework">Coursework</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#contact">Contact</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- PROFILE -->
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <h1>Madhu Sudhan Mangali</h1>
+
+                <p>
+                    I am currently pursuing my M.Tech in Avionics
+                    Engineering at JNTUK, Kakinada. My interests
+                    include UAV systems, wireless communication,
+                    navigation and embedded electronics.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#contact" class="btn primary">
+                        Contact Me
+                    </a>
+
+                    <a href="resume.pdf"
+                       download
+                       class="btn secondary">
+                        Download Resume ↓
+                    </a>
+
+                </div>
+
+            </div>
+
+            <img src="profile.webp"
+                 alt="Madhu Sudhan Mangali"
+                 class="profile-photo">
+
+        </div>
+
+        <!-- ABOUT -->
+
+        <section id="about">
+
+            <h2 class="section-title">About Me</h2>
+
+            <div class="about-text">
+
+                <p>
+                    I completed my B.Tech in Electronics and
+                    Communication Engineering at Sree Vahini
+                    Institute of Technology. I am now pursuing
+                    my M.Tech in Avionics Engineering at JNTUK.
+                </p>
+
+                <p>
+                    During my postgraduate studies, I have worked
+                    on quadcopter flight control, GPS and INS
+                    navigation, radio signal classification and
+                    sensor-based monitoring systems.
+                </p>
+
+                <p>
+                    I completed a research internship at IIITDM
+                    Kurnool under the guidance of Dr. K. Krishna
+                    Naik, where I worked on an augmented reality
+                    application for aircraft cockpit inspection.
+                </p>
+
+                <p>
+                    I am interested in opportunities where I can
+                    work with UAV hardware, communication systems
+                    and avionics testing.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PHOTO GALLERY -->
+
+        <section id="gallery">
+
+            <div class="gallery-header">
+
+                <h2 class="section-title">Project Gallery</h2>
+
+                <div class="gallery-controls">
+
+                    <button class="arrow"
+                            onclick="scrollGallery(-1)"
+                            aria-label="Previous photo">
+                        ←
+                    </button>
+
+                    <button class="arrow"
+                            onclick="scrollGallery(1)"
+                            aria-label="Next photo">
+                        →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="gallery" id="photoGallery">
+
+                <figure class="gallery-item"
+                        tabindex="0"
+                        role="button">
+
+                    <img src="drone1.webp"
+                         alt="Multirotor assembly">
+
+                    <figcaption>
+                        Multirotor Assembly and ESC Wiring
+                    </figcaption>
+
+                </figure>
+
+                <figure class="gallery-item"
+                        tabindex="0"
+                        role="button">
+
+                    <img src="drone2.webp"
+                         alt="RC transmitter and motor">
+
+                    <figcaption>
+                        RC Transmitter and Motor Test Setup
+                    </figcaption>
+
+                </figure>
+
+                <figure class="gallery-item"
+                        tabindex="0"
+                        role="button">
+
+                    <img src="aircraft1.webp"
+                         alt="Fixed-wing aircraft prototype">
+
+                    <figcaption>
+                        Fixed-Wing Aircraft Prototype
+                    </figcaption>
+
+                </figure>
+
+                <figure class="gallery-item"
+                        tabindex="0"
+                        role="button">
+
+                    <img src="aircraft2.webp"
+                         alt="Aircraft wing structure">
+
+                    <figcaption>
+                        Wing Profile and Airframe Structure
+                    </figcaption>
+
+                </figure>
+
+                <figure class="gallery-item"
+                        tabindex="0"
+                        role="button">
+
+                    <img src="rover.webp"
+                         alt="Arduino robotic rover">
+
+                    <figcaption>
+                        Arduino-Based Robotic Rover
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCATION -->
+
+        <section id="education">
+
+            <h2 class="section-title">Education</h2>
+
+            <div class="grid two-column">
+
+                <div class="card">
+
+                    <span class="date">
+                        2025 – 2027 (Expected)
+                    </span>
+
+                    <h3>M.Tech in Avionics Engineering</h3>
+
+                    <p>
+                        JNTUK Institute of Science and Technology,
+                        Kakinada, Andhra Pradesh.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <span class="date">2021 – 2025</span>
+
+                    <h3>
+                        B.Tech in Electronics and Communication
+                        Engineering
+                    </h3>
+
+                    <p>
+                        Sree Vahini Institute of Technology,
+                        Tiruvuru, Andhra Pradesh.
+                    </p>
+
+                    <p><strong>CGPA: 7.6</strong></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXPERIENCE -->
+
+        <section id="experience">
+
+            <h2 class="section-title">Experience</h2>
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <span class="date">May – June 2026</span>
+
+                    <h3>AR Research Intern</h3>
+
+                    <span class="organization">
+                        IIITDM Kurnool
+                    </span>
+
+                    <p>
+                        Worked under Dr. K. Krishna Naik on an
+                        augmented reality application for aircraft
+                        cockpit inspection. Tested the Android
+                        prototype and documented the results.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <span class="date">
+                        December 2024 – April 2025
+                    </span>
+
+                    <h3>Embedded Systems Intern</h3>
+
+                    <span class="organization">
+                        SkillDzire
+                    </span>
+
+                    <p>
+                        Wrote Embedded C programs for
+                        microcontroller-based projects and
+                        integrated firmware with hardware
+                        components.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <span class="date">
+                        March – October 2024
+                    </span>
+
+                    <h3>Web Development Educator</h3>
+
+                    <span class="organization">
+                        RineX.Ai
+                    </span>
+
+                    <p>
+                        Taught HTML, CSS and JavaScript and
+                        guided students through practical web
+                        development projects.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TECHNICAL SKILLS -->
+
+        <section id="skills">
+
+            <h2 class="section-title">Technical Skills</h2>
+
+            <div class="grid">
+
+                <div class="card skills-card">
+
+                    <h3>RF and Wireless Communication</h3>
+
+                    <div class="skill-list">
+
+                        <span>Digital Modulation</span>
+                        <span>I/Q Signal Analysis</span>
+                        <span>Modulation Classification</span>
+                        <span>Carrier Frequency Offset</span>
+                        <span>Signal-to-Noise Ratio</span>
+                        <span>AWGN</span>
+                        <span>Rayleigh Fading</span>
+                        <span>Rician Fading</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card skills-card">
+
+                    <h3>Navigation and Signal Processing</h3>
+
+                    <div class="skill-list">
+
+                        <span>GPS/INS Modelling</span>
+                        <span>Kalman Filtering</span>
+                        <span>Complementary Filtering</span>
+                        <span>Sensor Fusion</span>
+                        <span>Attitude Estimation</span>
+                        <span>RMS Analysis</span>
+                        <span>Moving Average</span>
+                        <span>Linear Regression</span>
+                        <span>Statistical Analysis</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card skills-card">
+
+                    <h3>Embedded Systems and IoT</h3>
+
+                    <div class="skill-list">
+
+                        <span>Arduino Uno</span>
+                        <span>ESP32</span>
+                        <span>Sensor Interfacing</span>
+                        <span>PWM Motor Control</span>
+                        <span>SPI</span>
+                        <span>SD Card Logging</span>
+                        <span>Data Acquisition</span>
+                        <span>Blynk</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card skills-card">
+
+                    <h3>Programming and Modelling</h3>
+
+                    <div class="skill-list">
+
+                        <span>MATLAB</span>
+                        <span>Simulink</span>
+                        <span>Embedded C</span>
+                        <span>Arduino C/C++</span>
+                        <span>Python</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card skills-card">
+
+                    <h3>Computer Vision and AR</h3>
+
+                    <div class="skill-list">
+
+                        <span>OpenCV</span>
+                        <span>Image Comparison</span>
+                        <span>Histogram Analysis</span>
+                        <span>Damage Detection</span>
+                        <span>Unity 3D</span>
+                        <span>Vuforia SDK</span>
+                        <span>Android Development</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card skills-card">
+
+                    <h3>Web Development and Databases</h3>
+
+                    <div class="skill-list">
+
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>React.js</span>
+                        <span>Bootstrap</span>
+                        <span>Flask</span>
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>REST APIs</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card skills-card">
+
+                    <h3>Development Tools</h3>
+
+                    <div class="skill-list">
+
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>Arduino IDE</span>
+                        <span>Unity Editor</span>
+                        <span>Visual Studio Code</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- AVIONICS COURSEWORK -->
+
+        <section id="coursework">
+
+            <h2 class="section-title">
+                Avionics Coursework
+            </h2>
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <h3>Flight Systems and Navigation</h3>
+
+                    <ul class="course-list">
+
+                        <li>Flight Mechanics</li>
+                        <li>Flight Control Systems</li>
+                        <li>Inertial Navigation Systems</li>
+                        <li>GNSS Navigation</li>
+                        <li>Avionics Architectures</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Cockpit Displays and Surveillance</h3>
+
+                    <ul class="course-list">
+
+                        <li>EFIS</li>
+                        <li>EICAS</li>
+                        <li>ECAM</li>
+                        <li>TCAS</li>
+                        <li>ADS-B</li>
+                        <li>SSR and Mode S</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Avionics Standards Studied</h3>
+
+                    <ul class="course-list">
+
+                        <li>DO-178C</li>
+                        <li>DO-254</li>
+                        <li>ARP4754</li>
+                        <li>ARINC 429</li>
+                        <li>ARINC 629</li>
+                        <li>MIL-STD-1553</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECTS -->
+
+        <section id="projects">
+
+            <h2 class="section-title">Projects</h2>
+
+            <article class="card project">
+
+                <h3>
+                    Automatic Modulation Classification
+                    Using Hybrid Deep Learning
+                </h3>
+
+                <div>
+
+                    <p>
+                        I developed a MATLAB model to identify
+                        eight modulation schemes using raw I/Q
+                        samples and 16 signal features. The
+                        dataset contained 12,800 simulated frames.
+                    </p>
+
+                    <p>
+                        At high signal-to-noise ratios with
+                        random carrier offsets up to 10 kHz,
+                        the wider-offset model achieved 75%
+                        accuracy compared with 48.61% for
+                        the baseline.
+                    </p>
+
+                    <a class="project-link"
+                       href="https://github.com/MadhuSudhan2310/Robust-AMC-Hybrid-Deep-Learning"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View Project ↗
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="card project">
+
+                <h3>
+                    Quadcopter Flight Control and
+                    GPS/INS Navigation
+                </h3>
+
+                <div>
+
+                    <p>
+                        I developed a six-degree-of-freedom
+                        quadcopter model in Simulink and used
+                        a Kalman filter to combine GPS and
+                        inertial measurements.
+                    </p>
+
+                    <p>
+                        I designed 19 simulation scenarios to
+                        compare four controllers under wind,
+                        GPS outages and loss of landing signals.
+                    </p>
+
+                    <a class="project-link"
+                       href="https://github.com/MadhuSudhan2310/Quadcopter-GPS-INS-Navigation-and-Flight-Control"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View Project ↗
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="card project">
+
+                <h3>
+                    9-DOF IMU Sensor Fusion and
+                    Attitude Estimation
+                </h3>
+
+                <div>
+
+                    <p>
+                        I combined accelerometer, gyroscope
+                        and magnetometer measurements using
+                        an adaptive complementary filter
+                        in Simulink.
+                    </p>
+
+                    <p>
+                        I created a MATLAB 3D visualisation to
+                        observe roll, pitch and yaw in the
+                        North-East-Down reference frame.
+                    </p>
+
+                    <a class="project-link"
+                       href="https://github.com/MadhuSudhan2310/9DOF-IMU-Sensor-Fusion"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View Project ↗
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="card project">
+
+                <h3>Motor Vibration Monitoring</h3>
+
+                <div>
+
+                    <p>
+                        I used an Arduino Uno and an L298N
+                        motor driver to control a DC motor.
+                        Two vibration sensors recorded data
+                        at approximately 10 Hz.
+                    </p>
+
+                    <p>
+                        I analysed the recorded data in MATLAB
+                        and compared RMS trends between
+                        healthy and damaged motors.
+                    </p>
+
+                    <a class="project-link"
+                       href="https://github.com/MadhuSudhan2310/Mini-project"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View Project ↗
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="card project">
+
+                <h3>
+                    AR-Based Aircraft Cockpit Inspection
+                </h3>
+
+                <div>
+
+                    <p>
+                        I developed an Android application
+                        using Unity 3D and Vuforia to support
+                        aircraft cockpit inspection.
+                    </p>
+
+                    <p>
+                        A Python Flask service used OpenCV
+                        to compare inspection photographs
+                        with reference images. Detection
+                        accuracy ranged from 76% to 90%
+                        during prototype testing.
+                    </p>
+
+                    <a class="project-link"
+                       href="https://github.com/MadhuSudhan2310/ar-iiitdmk"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View Project ↗
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="card project">
+
+                <h3>
+                    IoT Water Quality Monitoring System
+                </h3>
+
+                <div>
+
+                    <p>
+                        I designed a sensor circuit to monitor
+                        pH, turbidity, temperature and total
+                        dissolved solids in water.
+                    </p>
+
+                    <p>
+                        An ESP32 transmitted sensor readings
+                        to Blynk and generated alerts when
+                        measurements crossed preset limits.
+                    </p>
+
+                    <a class="project-link"
+                       href="https://github.com/MadhuSudhan2310/my-year-project"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View Project ↗
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- CERTIFICATIONS -->
+
+        <section id="certifications">
+
+            <h2 class="section-title">Certifications</h2>
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <h3>
+                        Research Methodology and Intellectual
+                        Property Rights
+                    </h3>
+
+                    <p>NPTEL – IIT Kharagpur</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Salesforce Developer Catalyst</h3>
+
+                    <p>Salesforce</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Web Development Bootcamp</h3>
+
+                    <p>RineX.Ai</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+
+        <section id="achievements">
+
+            <h2 class="section-title">Achievements</h2>
+
+            <div class="grid two-column">
+
+                <div class="card">
+
+                    <h3>First Prize – Technique Quiz</h3>
+
+                    <p>
+                        Won first prize in the Technique Quiz
+                        at Sree Vahini Institute of Technology
+                        in 2024.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Solar Impact Champion</h3>
+
+                    <p>
+                        Led a solar energy awareness campaign
+                        that reached more than 50 rural
+                        residents.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section id="contact">
+
+            <div class="contact-box">
+
+                <h2>Get in Touch</h2>
+
+                <p>
+                    Feel free to contact me regarding
+                    employment opportunities, internships
+                    or project collaborations.
+                </p>
+
+                <div class="contact-links">
+
+                    <a href="mailto:mmadhusudhan807@gmail.com">
+                        mmadhusudhan807@gmail.com
+                    </a>
+
+                    <a href="tel:+919390197326">
+                        +91 93901 97326
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/madhusudhanmangali/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        LinkedIn
+
+                    </a>
+
+                    <a href="https://github.com/MadhuSudhan2310"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        GitHub
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Madhu Sudhan Mangali
+        </p>
+
+    </footer>
+
+    <!-- FULL SCREEN IMAGE VIEWER -->
+
+    <dialog id="imageViewer"
+            aria-label="Project photographs">
+
+        <div class="viewer-top">
+
+            <span id="imageCount"></span>
+
+            <button class="arrow"
+                    onclick="closeViewer()"
+                    aria-label="Close viewer">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <img id="fullImage" alt="Project photograph">
+
+        <div class="viewer-bottom">
+
+            <button class="arrow"
+                    onclick="changeImage(-1)"
+                    aria-label="Previous image">
+
+                ←
+
+            </button>
+
+            <p id="imageCaption"></p>
+
+            <button class="arrow"
+                    onclick="changeImage(1)"
+                    aria-label="Next image">
+
+                →
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+        const navigation =
+            document.getElementById("navigation");
+
+        function setMenu(open) {
+
+            navigation.classList.toggle("open", open);
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+
+            menuButton.textContent =
+                open ? "✕ Close" : "☰ Menu";
+
+        }
+
+        menuButton.addEventListener("click", () => {
+
+            setMenu(
+                !navigation.classList.contains("open")
+            );
+
+        });
+
+        document.querySelectorAll("nav a")
+            .forEach(link => {
+
+                link.addEventListener("click", () => {
+                    setMenu(false);
+                });
+
+            });
+
+        window.addEventListener("resize", () => {
+
+            if (window.innerWidth > 1100) {
+                setMenu(false);
+            }
+
+        });
+
+        // PHOTO GALLERY
+
+        const gallery =
+            document.getElementById("photoGallery");
+
+        const items = Array.from(
+            document.querySelectorAll(".gallery-item")
+        );
+
+        function scrollGallery(direction) {
+
+            const step =
+                items[0].getBoundingClientRect().width + 18;
+
+            const maxScroll =
+                gallery.scrollWidth - gallery.clientWidth;
+
+            let destination =
+                gallery.scrollLeft + direction * step;
+
+            if (
+                direction > 0 &&
+                gallery.scrollLeft >= maxScroll - 2
+            ) {
+                destination = 0;
+            }
+
+            if (
+                direction < 0 &&
+                gallery.scrollLeft <= 2
+            ) {
+                destination = maxScroll;
+            }
+
+            gallery.scrollTo({
+                left: destination,
+                behavior: "smooth"
+            });
+
+        }
+
+        // FULL SCREEN PHOTO VIEWER
+
+        const viewer =
+            document.getElementById("imageViewer");
+
+        const fullImage =
+            document.getElementById("fullImage");
+
+        const caption =
+            document.getElementById("imageCaption");
+
+        const imageCount =
+            document.getElementById("imageCount");
+
+        let currentImage = 0;
+
+        function displayImage(index) {
+
+            currentImage =
+                (index + items.length) % items.length;
+
+            const selectedImage =
+                items[currentImage].querySelector("img");
+
+            fullImage.src = selectedImage.src;
+
+            fullImage.alt = selectedImage.alt;
+
+            caption.textContent =
+                items[currentImage]
+                    .querySelector("figcaption")
+                    .textContent.trim();
+
+            imageCount.textContent =
+                `${currentImage + 1} / ${items.length}`;
+
+        }
+
+        function openViewer(index) {
+
+            displayImage(index);
+
+            viewer.showModal();
+
+        }
+
+        function closeViewer() {
+
+            viewer.close();
+
+        }
+
+        function changeImage(direction) {
+
+            displayImage(currentImage + direction);
+
+        }
+
+        items.forEach((item, index) => {
+
+            item.addEventListener("click", () => {
+
+                openViewer(index);
+
+            });
+
+            item.addEventListener("keydown", event => {
+
+                if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                ) {
+
+                    event.preventDefault();
+
+                    openViewer(index);
+
+                }
+
+            });
+
+        });
+
+        // KEYBOARD CONTROLS
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                setMenu(false);
+
+                if (viewer.open) {
+                    closeViewer();
+                }
+
+            }
+
+            if (!viewer.open) return;
+
+            if (event.key === "ArrowRight") {
+                changeImage(1);
+            }
+
+            if (event.key === "ArrowLeft") {
+                changeImage(-1);
+            }
+
+        });
+
+        // MOBILE SWIPE
+
+        let touchStartX = 0;
+
+        fullImage.addEventListener("touchstart", event => {
+
+            touchStartX = event.touches[0].clientX;
+
+        }, { passive: true });
+
+        fullImage.addEventListener("touchend", event => {
+
+            const touchEndX =
+                event.changedTouches[0].clientX;
+
+            const difference =
+                touchStartX - touchEndX;
+
+            if (Math.abs(difference) > 50) {
+
+                changeImage(difference > 0 ? 1 : -1);
+
+            }
+
+        }, { passive: true });
+
+        // ACTIVE NAVIGATION
+
+        const sections =
+            document.querySelectorAll("main section");
+
+        const links =
+            document.querySelectorAll("nav a");
+
+        function updateNavigation() {
+
+            let current = "home";
+
+            sections.forEach(section => {
+
+                if (
+                    section.getBoundingClientRect().top <= 130
+                ) {
+
+                    current = section.id;
+
+                }
+
+            });
+
+            if (
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 3
+            ) {
+
+                current = "contact";
+
+            }
+
+            links.forEach(link => {
+
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + current
+                );
+
+            });
+
+        }
+
+        window.addEventListener(
+            "scroll",
+            updateNavigation,
+            { passive: true }
+        );
+
+        updateNavigation();
+
+    </script>
+
+</body>
+</html>
